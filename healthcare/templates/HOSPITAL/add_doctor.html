@@ -1,0 +1,150 @@
+{% extends 'HOSPITAL/hospitalhome.html' %}
+{% block body %}
+
+<style>
+    .form-card {
+        max-width: 700px;
+        margin: auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        margin-top: 30px;
+    }
+
+    .form-card h3 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: 700;
+        color: #2c3e50;
+    }
+
+    label {
+        font-weight: 600;
+    }
+</style>
+
+<div class="container">
+    <div class="form-card">
+
+        <h3>Add Doctor</h3>
+
+        <form id="form1" method="post" action="/myapp/add_doctor_post/" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- First & Last Name -->
+            <div class="row mb-3">
+                <div class="col">
+                    <label>First Name</label>
+                    <input type="text" name="fname" class="form-control" required pattern="[A-Za-z]{2,}" title="Only alphabets allowed">
+                </div>
+                <div class="col">
+                    <label>Last Name</label>
+                    <input type="text" name="lname" class="form-control" required pattern="[A-Za-z]{1,}" title="Only alphabets allowed">
+                </div>
+            </div>
+
+            <!-- Gender -->
+            <div class="mb-3">
+                <label>Gender</label><br>
+                <input type="radio" name="gender" value="Male" required> Male
+                <input type="radio" name="gender" value="Female" class="ms-3"> Female
+            </div>
+
+            <!-- Department -->
+            <div class="mb-3">
+    <label>Department</label>
+    <select name="dep" class="form-control" required>
+        <option value="" disabled selected>Select a Department</option>
+        <option value="Allergist">Allergist</option>
+        <option value="Cardiologist">Cardiologist</option>
+        <option value="Dermatologist">Dermatologist</option>
+        <option value="Endocrinologist">Endocrinologist</option>
+        <option value="ENT Specialist">ENT Specialist</option>
+        <option value="Gastroenterologist">Gastroenterologist</option>
+        <option value="General Physician">General Physician</option>
+        <option value="Hepatologist">Hepatologist</option>
+        <option value="Infectious Disease Specialist">Infectious Disease Specialist</option>
+        <option value="Neurologist">Neurologist</option>
+        <option value="Orthopedist">Orthopedist</option>
+        <option value="Proctologist">Proctologist</option>
+        <option value="Pulmonologist">Pulmonologist</option>
+        <option value="Rheumatologist">Rheumatologist</option>
+        <option value="Urologist">Urologist</option>
+        <option value="Vascular Surgeon">Vascular Surgeon</option>
+    </select>
+</div>
+
+            <!-- Qualification -->
+            <div class="mb-3">
+                <label>Qualification</label>
+                <input type="text" name="qualification" class="form-control" required>
+            </div>
+
+            <!-- Experience -->
+            <div class="mb-3">
+                <label>Experience</label>
+                <input type="number" name="exp" class="form-control" required min="0" max="50" title="Enter valid years of experience">
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control" required>
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+                <label>Phone Number</label>
+                <input type="text" name="phone" class="form-control" required pattern="[6789][0-9]{9}" title="Enter valid 10-digit phone number starting with 6,7,8,9">
+            </div>
+
+            <!-- DOB -->
+            <div class="mb-3">
+                <label>Date of Birth</label>
+                <input type="date" name="dob" class="form-control" required max="2007-12-31" title="Must be 18 years or older">
+            </div>
+
+            <!-- Place -->
+            <div class="mb-3">
+                <label>Place</label>
+                <input type="text" name="place" class="form-control" pattern="[A-Za-z]{1,}" title="Only alphabets allowed" required>
+            </div>
+
+            <!-- ID Proof -->
+            <div class="mb-3">
+                <label>ID Proof (PDF/JPG/PNG)</label>
+                <input type="file" name="idproof" class="form-control" required accept=".jpg,.jpeg,.png,.pdf">
+            </div>
+
+            <!-- Photo -->
+            <div class="mb-3">
+                <label>Photo</label>
+                <input type="file" name="photo" class="form-control" required accept=".jpg,.jpeg,.png">
+            </div>
+
+            <!-- Username -->
+            <div class="mb-3">
+                <label>Username</label>
+                <input type="text" name="uname" class="form-control" required minlength="4" maxlength="20">
+            </div>
+
+            <!-- Password -->
+            <div class="mb-4">
+                <label>Password</label>
+                <input type="password" name="pswd" class="form-control"
+                       required minlength="6"
+                       pattern="(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{6,}"
+                       title="Password must contain at least one letter, one number, one special character, and be at least 6 characters long">
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary px-4">Add</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

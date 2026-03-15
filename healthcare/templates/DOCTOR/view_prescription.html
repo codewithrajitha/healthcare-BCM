@@ -1,0 +1,53 @@
+{% extends "DOCTOR/doctorhome.html" %}
+{% block body %}
+
+<link rel="stylesheet"
+      href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="mb-3">View Prescriptions</h2>
+
+        <table id="scheduleTable" class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Patient</th>
+                    <th>Prescription</th>
+                    <th>Report</th>
+                    <th>Download</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for p in data %}
+                <tr>
+                    <td>{{ p.Date }}</td>
+                    <td>{{ p.BookingDoctor.Patient.Firstname }} {{ p.BookingDoctor.Patient.Lastname }}</td>
+                    <td>{{ p.Prescription }}</td>
+                    <td>{{ p.Report }}</td>
+
+                    <!-- DOWNLOAD BUTTON -->
+                    <td>
+                        <a href="/myapp/download_prescription/{{ p.id }}"
+                           class="btn btn-primary btn-sm">
+                            Download
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#scheduleTable').DataTable();
+    });
+</script>
+
+{% endblock %}

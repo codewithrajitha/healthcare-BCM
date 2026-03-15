@@ -1,0 +1,46 @@
+{% extends "DOCTOR/doctorhome.html" %}
+{% block body %}
+
+<link rel="stylesheet"
+      href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="mb-3">My Feedback</h2>
+
+        <table id="feedbackTable" class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Patient Name</th>
+                    <th>Feedback</th>
+                    <th>Rating</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for f in data %}
+                <tr>
+                    <td>{{ f.Patient.Firstname }} {{ f.Patient.Lastname }}</td>
+                    <td>{{ f.Feedbacks }}</td>
+                    <td>
+
+                        {{ f.Rating }}/5
+                    </td>
+                    <td>{{ f.Date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+$(document).ready(function () {
+    $('#feedbackTable').DataTable();
+});
+</script>
+
+{% endblock %}

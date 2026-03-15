@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css?family=Raleway:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <link href="/static/css/fontawesome-all.css" rel="stylesheet" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { height: 100%; font-family: 'Raleway', sans-serif; }
+        .container {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .left {
+            flex: 1;
+            background: url('/static/login1.jpg') no-repeat center center / cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        .left h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .left p {
+            font-size: 1.5rem;
+            font-weight: 300;
+        }
+        .right {
+            flex: 1;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        }
+        .login-form {
+            width: 100%;
+            max-width: 400px;
+        }
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: #333;
+        }
+
+        /* Messages Styling */
+        .messages {
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 20px;
+        }
+        .alert {
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 1rem;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .alert i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        .alert .close {
+            cursor: pointer;
+            font-size: 1.4rem;
+            opacity: 0.7;
+        }
+        .alert.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .alert.error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .alert.warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .alert.info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .w3l-form-group {
+            margin-bottom: 25px;
+        }
+        .group {
+            position: relative;
+        }
+        .group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+        .form-control {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            .left { height: 40vh; }
+            .right { height: 60vh; padding: 20px; }
+            .messages, .login-form { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left">
+            <h1>WELCOME BACK</h1>
+            <p>Nice to see you again!</p>
+        </div>
+
+        <div class="right">
+            <!-- Styled Messages -->
+            <div class="messages">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert {{ message.tags|default:'info' }}">
+                            <div>
+                                {% if message.level_tag == 'success' %}
+                                    <i class="fas fa-check-circle"></i>
+                                {% elif message.level_tag == 'error' %}
+                                    <i class="fas fa-exclamation-circle"></i>
+                                {% elif message.level_tag == 'warning' %}
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                {% else %}
+                                    <i class="fas fa-info-circle"></i>
+                                {% endif %}
+                                {{ message }}
+                            </div>
+                            <span class="close" onclick="this.parentElement.style.display='none';">&times;</span>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <div class="login-form">
+                <h2>Login Account</h2>
+                <form action="/myapp/logins_post/" method="POST">
+                    {% csrf_token %}
+
+                    <div class="w3l-form-group">
+                        <div class="group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" class="form-control" name="uname" placeholder="Username" required />
+                        </div>
+                    </div>
+                    <div class="w3l-form-group">
+                        <div class="group">
+                            <i class="fas fa-unlock"></i>
+                            <input type="password" class="form-control" name="pwrd" placeholder="Password" required />
+                        </div>
+                    </div>
+                    <button type="submit">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Optional: Auto-hide messages after 5 seconds
+        document.querySelectorAll('.alert').forEach(alert => {
+            setTimeout(() => {
+                alert.style.opacity = '0';
+                setTimeout(() => alert.style.display = 'none', 500);
+            }, 5000);
+        });
+    </script>
+</body>
+</html>

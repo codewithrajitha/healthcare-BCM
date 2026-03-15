@@ -1,0 +1,108 @@
+{% extends 'ADMIN/adminindex.html' %}
+{% block body %}
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<form action="/myapp/edit_hospital_post/" method="post" enctype="multipart/form-data">
+{% csrf_token %}
+
+<input type="hidden" name="id" value="{{ data.id }}">
+
+<table class="table table-bordered">
+
+<tr>
+    <th>Hospital Name</th>
+    <td>
+        <input type="text" name="name" value="{{ data.name }}"
+               class="form-control" required>
+    </td>
+</tr>
+
+<tr>
+    <th>Location</th>
+    <td>
+        <div id="map" style="height:400px;"></div><br>
+
+        Latitude:
+        <input type="text" name="latitude" id="latitude"
+               value="{{ data.latitude }}"
+               class="form-control" readonly required><br>
+
+        Longitude:
+        <input type="text" name="longitude" id="longitude"
+               value="{{ data.longitude }}"
+               class="form-control" readonly required>
+    </td>
+</tr>
+
+<tr>
+    <th>Place</th>
+    <td>
+        <input type="text" name="place" value="{{ data.place }}"
+               class="form-control" required>
+    </td>
+</tr>
+
+<tr>
+    <th>Phone</th>
+    <td>
+        <input type="text" name="phone" value="{{ data.Phoneno }}"
+               class="form-control" required>
+    </td>
+</tr>
+
+<tr>
+    <th>Email</th>
+    <td>
+        <input type="email" name="email" value="{{ data.Email }}"
+               class="form-control" required>
+    </td>
+</tr>
+
+<tr>
+    <th>Photo</th>
+    <td>
+        <img src="{{ data.photo.url }}" width="80"><br><br>
+        <input type="file" name="photo" class="form-control">
+    </td>
+</tr>
+
+<tr>
+    <td colspan="2" align="center">
+        <input type="submit" value="Update Hospital"
+               class="btn btn-primary">
+    </td>
+</tr>
+
+</table>
+</form>
+
+<script>
+
+var map = L.map('map').setView(
+    [{{ data.latitude }}, {{ data.longitude }}], 13);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+}).addTo(map);
+
+var marker = L.marker(
+    [{{ data.latitude }}, {{ data.longitude }}]
+).addTo(map);
+
+map.on('click', function(e){
+
+    var lat = e.latlng.lat.toFixed(6);
+    var lng = e.latlng.lng.toFixed(6);
+
+    document.getElementById('latitude').value = lat;
+    document.getElementById('longitude').value = lng;
+
+    map.removeLayer(marker);
+    marker = L.marker([lat, lng]).addTo(map);
+});
+
+</script>
+
+{% endblock %}

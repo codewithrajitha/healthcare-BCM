@@ -1,0 +1,54 @@
+{% extends 'ADMIN/adminindex.html' %}
+{% block body %}
+
+<h3>Hospitals List</h3>
+        <a href="/myapp/add_hospital_get/#about" class="btn btn-primary mb-3">+ Add Hospital</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Photo</th>
+        <th>Place</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Location</th>
+        <th>Action</th>
+    </tr>
+
+    {% for i in data %}
+    <tr>
+        <td>{{ i.name }}</td>
+        <td>
+            <img src="{{ i.photo.url }}" width="70" height="70">
+        </td>
+        <td>{{ i.place }}</td>
+        <td>{{ i.Phoneno }}</td>
+        <td>{{ i.Email }}</td>
+
+        <!-- Google Map Button -->
+        <td>
+            <a href="https://www.google.com/maps/dir/?api=1&destination={{ i.latitude }},{{ i.longitude }}"
+               target="_blank"
+               class="btn btn-success btn-sm">
+               Navigate
+            </a>
+        </td>
+
+        <!-- Edit & Delete Buttons -->
+        <td>
+            <a href="/myapp/edit_hospital/{{ i.id }}"
+               class="btn btn-warning btn-sm">
+               Edit
+            </a>
+
+            <a href="/myapp/delete_hospital/{{ i.LOGIN.id }}"
+               onclick="return confirm('Are you sure you want to delete this hospital?')"
+               class="btn btn-danger btn-sm">
+               Delete
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

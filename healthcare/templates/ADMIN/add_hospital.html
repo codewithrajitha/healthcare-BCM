@@ -1,0 +1,130 @@
+
+{% extends 'ADMIN/adminindex.html' %}
+{% block body %}
+
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<form action="/myapp/add_hospital_post/" method="post" enctype="multipart/form-data">
+{% csrf_token %}
+
+<table class="table table-bordered">
+
+<tr>
+    <th>Hospital Name</th>
+    <td>
+        <input type="text" name="name" class="form-control"
+                required>
+    </td>
+</tr>
+
+<tr>
+    <th>Location</th>
+    <td>
+        <div id="map" style="height:400px;"></div><br>
+
+        Latitude:
+        <input type="text" name="latitude" id="latitude"
+               class="form-control" readonly required><br>
+
+        Longitude:
+        <input type="text" name="longitude" id="longitude"
+               class="form-control" readonly required>
+    </td>
+</tr>
+
+<tr>
+    <th>Place</th>
+    <td>
+        <input type="text" name="place" class="form-control"
+               pattern="[A-Za-z ]{3,25}" required>
+    </td>
+</tr>
+
+<tr>
+    <th>Phone</th>
+    <td>
+        <input type="text" name="phone" class="form-control"
+               pattern="[6-9][0-9]{9}" required>
+    </td>
+</tr>
+
+<tr>
+    <th>Email</th>
+    <td>
+        <input type="email" name="email" class="form-control" required>
+    </td>
+</tr>
+
+<tr>
+    <th>Username</th>
+    <td>
+        <input type="text" name="uname" class="form-control"
+               pattern="^[a-zA-Z0-9_]{4,15}$" required>
+    </td>
+</tr>
+
+<tr>
+    <th>Password</th>
+    <td>
+        <input type="password" name="pswd" class="form-control"
+               pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@#$%^&+=]{6,}$"
+               required>
+    </td>
+</tr>
+
+<tr>
+    <th>Photo</th>
+    <td>
+        <input type="file" name="photo" accept="image/*"
+               class="form-control" required>
+    </td>
+</tr>
+
+<tr>
+    <td colspan="2" align="center">
+        <input type="submit" value="Add Hospital"
+               class="btn btn-success">
+    </td>
+</tr>
+
+</table>
+</form>
+
+<script>
+
+    var map = L.map('map').setView([11.2588, 75.7804], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    var marker;
+
+    map.on('click', function(e) {
+
+        var lat = e.latlng.lat.toFixed(6);
+        var lng = e.latlng.lng.toFixed(6);
+
+        document.getElementById('latitude').value = lat;
+        document.getElementById('longitude').value = lng;
+
+        if (marker) {
+            map.removeLayer(marker);
+        }
+
+        marker = L.marker([lat, lng]).addTo(map);
+    });
+
+    // Optional: Auto detect user location
+    navigator.geolocation.getCurrentPosition(function(position) {
+        map.setView(
+            [position.coords.latitude, position.coords.longitude],
+            15
+        );
+    });
+
+</script>
+
+{% endblock %}

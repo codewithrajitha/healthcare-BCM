@@ -1,0 +1,128 @@
+{% extends 'HOSPITAL/hospitalhome.html' %}
+{% block body %}
+
+<style>
+    .doctor-table-container {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        margin-top: 30px;
+    }
+
+    .doctor-table-container h2 {
+        font-weight: 700;
+        color: #2c3e50;
+    }
+
+    table.doctor-table thead {
+        background: #2c3e50;
+        color: white;
+    }
+
+    table.doctor-table tbody tr:hover {
+        background: #f6f9ff;
+        transition: 0.3s ease-in-out;
+    }
+
+    .doctor-actions a {
+        display: inline-block;
+        padding: 5px 10px;
+        margin: 2px;
+        border-radius: 6px;
+        font-size: 13px;
+        text-decoration: none;
+        color: white;
+    }
+
+    .doctor-actions .edit { background: #3498db; }
+    .doctor-actions .delete { background: #e74c3c; }
+    .doctor-actions .schedule { background: #16a085; }
+    .doctor-actions .view { background: #8e44ad; }
+    .doctor-actions .booking { background: #d35400; }
+
+    .doctor-actions a:hover {
+        opacity: 0.85;
+    }
+</style>
+
+<div class="container">
+    <div class="doctor-table-container">
+
+        {% for i in messages %}
+        <p class="text-success">{{ i }}</p>
+        {% endfor %}
+
+        <a href="/myapp/add_doctor_get/#about" class="btn btn-primary mb-3">+ Add Doctor</a>
+
+        <h2 class="text-center mb-4">View Doctors</h2>
+
+        <div class="table-responsive">
+            <table class="table table-bordered doctor-table table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Photo</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Qualification</th>
+                        <th>Experience</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Gender</th>
+                        <th>DOB</th>
+                        <th>ID Proof</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for d in data %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>
+                            {% if d.photo %}
+                                <img src="{{ d.photo.url }}" width="70" height="70"
+                                     style="object-fit:cover; border-radius:8px;">
+                            {% else %}
+                                No Photo
+                            {% endif %}
+                        </td>
+
+                        <td>{{ d.Firstname }} {{ d.Lastname }}</td>
+                        <td>{{ d.Department }}</td>
+                        <td>{{ d.Qualification }}</td>
+                        <td>{{ d.Exprience }}</td>
+                        <td>{{ d.Email }}</td>
+                        <td>{{ d.Phoneno }}</td>
+                        <td>{{ d.Gender }}</td>
+                        <td>{{ d.Dob }}</td>
+
+                        <td>
+                            {% if d.idproof %}
+                                <a href="{{ d.idproof.url }}" target="_blank" class="btn btn-sm btn-secondary">
+                                    View
+                                </a>
+                            {% else %}
+                                Not Uploaded
+                            {% endif %}
+                        </td>
+
+                        <td class="doctor-actions">
+                            <a href="/myapp/edit_doctor_get/{{ d.id }}#about" class="edit">Edit</a>
+                            <a href="/myapp/delete_doctor/{{ d.id }}" class="delete">Delete</a>
+                            <a href="/myapp/add_schedule_get/{{ d.id }}#about" class="schedule">Add Schedule</a>
+                            <a href="/myapp/view_schedule/{{ d.id }}#about" class="view">View Schedule</a>
+                            <a href="/myapp/view_bookings/{{ d.id }}#about" class="booking">View Booking</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

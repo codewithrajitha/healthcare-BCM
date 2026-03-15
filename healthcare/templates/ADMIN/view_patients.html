@@ -1,0 +1,54 @@
+
+{% extends 'ADMIN/adminindex.html' %}
+{% block body %}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">View Patients</h2>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Gender</th>
+                    <th>Phone</th>
+                    <th>DOB</th>
+                    <th>Email</th>
+
+
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td>
+                        {% if i.photo %}
+                        <img src="{{ i.photo.url }}" alt="Photo" class="rounded" width="70" height="70" style="object-fit: cover;">
+                        {% else %}
+                        N/A
+                        {% endif %}
+                    </td>
+
+                    <td>{{ i.Firstname }}</td>
+                    <td>{{ i.Lastname }}</td>
+                    <td>{{ i.Gender }}</td>
+                    <td>{{ i.Phoneno }}</td>
+                    <td>{{ i.Dob|date:"d-m-Y" }}</td>
+                    <td>{{ i.Email }}</td>
+
+
+
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="10" class="text-center">No patients found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

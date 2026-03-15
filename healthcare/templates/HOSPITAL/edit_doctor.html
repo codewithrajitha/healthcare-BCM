@@ -1,0 +1,148 @@
+{% extends 'HOSPITAL/hospitalhome.html' %}
+{% block body %}
+
+<style>
+    .edit-card {
+        max-width: 750px;
+        margin: auto;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        margin-top: 30px;
+    }
+
+    label {
+        font-weight: 600;
+    }
+</style>
+
+<div class="container">
+    <div class="edit-card">
+
+        <h3 class="text-center mb-4">Edit Doctor Details</h3>
+
+        <form method="post" action="/myapp/edit_doctor_post/" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- First & Last Name -->
+            <div class="row mb-3">
+                <div class="col">
+                    <label>First Name</label>
+                    <input type="text" class="form-control"
+                           name="fname" value="{{ data.Firstname }}"
+                           required pattern="[A-Za-z]{2,}"
+                           title="Enter a valid first name (only letters, minimum 2 characters)">
+                </div>
+                <div class="col">
+                    <label>Last Name</label>
+                    <input type="text" class="form-control"
+                           name="lname" value="{{ data.Lastname }}"
+                           required pattern="[A-Za-z]{1,}"
+                           title="Enter a valid last name (only letters)">
+                </div>
+            </div>
+
+            <!-- Gender -->
+            <div class="mb-3">
+                <label>Gender</label><br>
+                <input type="radio" name="gender" value="Male"
+                       {% if data.Gender == 'Male' %}checked{% endif %}
+                       title="Select gender"> Male
+
+                <input class="ms-3" type="radio" name="gender" value="Female"
+                       {% if data.Gender == 'Female' %}checked{% endif %}
+                       title="Select gender"> Female
+            </div>
+
+            <!-- Place -->
+            <div class="mb-3">
+                <label>Place</label>
+                <input type="text" class="form-control"
+                       name="place" value="{{ data.place }}"
+                       required pattern="[A-Za-z]{1,}"
+                           title="Enter a valid place (only letters)">
+            </div>
+
+            <!-- Department -->
+            <div class="mb-3">
+                <label>Department</label>
+                <input type="text" class="form-control"
+                       name="dep" value="{{ data.Department }}"
+                       required title="Enter the doctor's department">
+            </div>
+
+            <!-- Qualification -->
+            <div class="mb-3">
+                <label>Qualification</label>
+                <input type="text" class="form-control"
+                       name="qualification" value="{{ data.Qualification }}"
+                       required title="Enter qualification (e.g., MBBS, MD)">
+            </div>
+
+            <!-- Experience -->
+            <div class="mb-3">
+                <label>Experience (Years)</label>
+                <input type="number" class="form-control"
+                       name="exp" value="{{ data.Exprience }}"
+                       required min="0" max="50"
+                       title="Enter experience in years (0–50)">
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" class="form-control"
+                       name="email" value="{{ data.Email }}"
+                       required title="Enter a valid email address">
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+                <label>Phone Number</label>
+                <input type="text" class="form-control"
+                       name="phone" value="{{ data.Phoneno }}"
+                       required pattern="[6789][0-9]{9}"
+                       title="Enter a valid 10-digit phone number starting with 6, 7, 8, or 9">
+            </div>
+
+            <!-- DOB -->
+            <div class="mb-3">
+                <label>Date of Birth</label>
+                <input type="date" class="form-control"
+                       name="dob" value="{{ data.Dob|date:'Y-m-d' }}"
+                       required max="2007-12-31"
+                       title="Enter valid date of birth (Must be 18 years or older)">
+            </div>
+
+            <!-- ID Proof -->
+            <div class="mb-3">
+                <label>ID Proof</label>
+                <input type="file" class="form-control"
+                       name="idproof" accept=".pdf,.jpg,.jpeg,.png"
+                       title="Upload ID proof (PDF, JPG, PNG)">
+                <p class="mt-1">
+                    Current: <a href="{{ data.idproof.url }}" target="_blank">View</a>
+                </p>
+            </div>
+
+            <!-- Photo -->
+            <div class="mb-3">
+                <label>Photo</label>
+                <input type="file" class="form-control"
+                       name="photo" accept=".jpg,.jpeg,.png"
+                       title="Upload latest photo (JPG or PNG)">
+                <img src="{{ data.photo.url }}" width="80" class="mt-2">
+            </div>
+
+            <!-- Submit -->
+            <div class="text-center">
+                <button class="btn btn-primary px-4" type="submit">Update</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

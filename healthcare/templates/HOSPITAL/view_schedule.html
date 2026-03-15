@@ -1,0 +1,43 @@
+{% extends 'HOSPITAL/hospitalhome.html' %}
+
+{% block body %}
+
+<h2 style="margin-top: 20px;">View Schedules</h2>
+{% for i in messages %}
+{{ i }}
+{% endfor %}
+<table class="table table-bordered table-striped mt-4">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for s in data %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ s.Doctor.Firstname }} {{ s.Doctor.Lastname }}</td>
+            <td>{{ s.Date }}</td>
+            <td>{{ s.Fromtime }}</td>
+            <td>{{ s.Totime }}</td>
+            <td>
+                <a href="/myapp/edit_schedule_get/{{ s.id }}#about" class="btn btn-warning btn-sm">Edit</a>
+                <a href="/myapp/delete_schedule/{{ s.id }}" class="btn btn-danger btn-sm"
+                   onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7" style="text-align:center;">No schedules found</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

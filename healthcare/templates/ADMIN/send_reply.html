@@ -1,0 +1,40 @@
+{% extends 'ADMIN/adminindex.html' %}
+{% block body %}
+
+<h3>Send Reply</h3>
+
+<form action="/myapp/send_reply_post/" method="post">
+{% csrf_token %}
+
+<input type="hidden" name="id" value="{{ data.id }}">
+
+<table class="table table-bordered">
+
+<tr>
+    <th>Patient</th>
+    <td>{{ data.Patient.Firstname }}</td>
+</tr>
+
+<tr>
+    <th>Complaint</th>
+    <td>{{ data.Complaints }}</td>
+</tr>
+
+<tr>
+    <th>Reply</th>
+    <td>
+        <textarea name="reply" class="form-control" required></textarea>
+    </td>
+</tr>
+
+<tr>
+    <td colspan="2" align="center">
+        <input type="submit" value="Send Reply"
+               class="btn btn-success">
+    </td>
+</tr>
+
+</table>
+</form>
+
+{% endblock %}
